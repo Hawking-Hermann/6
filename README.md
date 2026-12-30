@@ -38,13 +38,6 @@ reaction-cam/
 | `hands_head.jpg` | Both hands on/behind head |
 | `boom_shocked.jpg` | Both hands on/behind head with mouth wide open |
 
-## Deploy on GitHub Pages
-
-1. Push `index.html`, `README.md`, and the `assets/` folder to a GitHub repository.
-2. Go to **Settings → Pages** in your repository.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose your main branch, and click **Save**.
-4. Open the generated `https://<username>.github.io/<repo>/` URL and grant camera permission.
-
 ## Usage
 
 ### Android
