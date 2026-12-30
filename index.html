@@ -23,7 +23,7 @@ const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 const status = document.getElementById("status");
 
-const names = ["shrek", "chloe", "disappointed", "smirk", "shocked", "baby", "finger_teeth"];
+const names = ["shrek", "chloe", "disappointed", "smirk", "shocked", "baby", "finger_teeth", "pray", "punisher", "hands_head", "boom_shocked"];
 const imgs = Object.fromEntries(names.map(n => {
   const img = new Image();
   img.src = `assets/${n}.jpg`;
@@ -61,6 +61,13 @@ function getTrigger(face, bs, hands) {
   const fw = dist(face[234], face[454]);
   const mouth = { x: (face[13].x + face[14].x) / 2, y: (face[13].y + face[14].y) / 2 };
 
+  if (hands.length === 2) {
+    const [h0, h1] = hands;
+    const gap = dist(h0[9], h1[9]);
+    if (gap < fw * 0.55 && h0[9].y > face[1].y && h1[9].y > face[1].y && dist(h0[9], mouth) < fw * 0.9) return "pray";
+    if (gap >= fw * 0.55 && h0[9].y < face[13].y && h1[9].y < face[13].y) return bs.jawOpen > 0.35 ? "boom_shocked" : "hands_head";
+  }
+
   for (const h of hands) {
     const dIdx = dist(h[8], mouth);
     const idxOut = dist(h[8], h[0]) > dist(h[6], h[0]) * 1.1;
@@ -69,7 +76,8 @@ function getTrigger(face, bs, hands) {
     if (dIdx < fw * 0.3 || dist(h[12], mouth) < fw * 0.3 || dist(h[9], mouth) < fw * 0.35) return "baby";
   }
 
-  if (bs.jawOpen > 0.4 && (bs.browInnerUp > 0.25 || bs.browOuterUpLeft > 0.25)) return "shocked";
+  if (bs.jawOpen > 0.35 && (bs.eyeLookUpLeft > 0.3 || bs.eyeLookUpRight > 0.3)) return "shocked";
+  if (bs.jawOpen > 0.45 && (bs.browInnerUp > 0.25 || bs.eyeWideLeft > 0.3 || bs.eyeWideRight > 0.3)) return "punisher";
   if (bs.mouthSmileLeft > 0.45 && bs.mouthSmileRight > 0.45) return "shrek";
   if (Math.abs(bs.mouthSmileLeft - bs.mouthSmileRight) > 0.16 && Math.max(bs.mouthSmileLeft, bs.mouthSmileRight) > 0.2) return "smirk";
   if ((bs.browDownLeft + bs.browDownRight) / 2 > 0.3 || (bs.mouthFrownLeft + bs.mouthFrownRight) / 2 > 0.25) return "disappointed";
